@@ -1,0 +1,7 @@
+{
+  "name": "bhaktivihar-tirth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "108 Parshwanath Bhaktivihar Tirth visitor website",
+  "scripts": { "start": "node server.js", "check": "node --check app.js && node --check server.js" }
+}
