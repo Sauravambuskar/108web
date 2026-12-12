@@ -187,3 +187,28 @@ footer.wrap{background:#f6efe3;border-top:2px solid #b49363;padding-inline:max(4
 @media(max-width:650px){.prayer-bar{font-size:10px;height:29px}.site-header{height:87px;padding:12px 19px;gap:10px}.site-header>.brand{gap:9px;min-width:0;flex-shrink:1}.site-header .brand-mark{width:35px;height:44px;font-size:21px}.site-header .brand strong{font-size:15px;line-height:1.7;max-width:255px}.site-header .brand small{font-size:7px;line-height:1.6;max-width:250px}.menu-toggle{padding:10px}.menu-toggle span{width:18px}.site-header nav{top:87px}.hero{width:calc(100% - 44px);grid-template-columns:minmax(0,1fr);gap:28px;margin-top:30px}.hero-copy{padding:0 0 4px}.hero-dedication{font-size:12px;margin-bottom:15px}h1{font-size:clamp(35px,9.4vw,50px);line-height:1.55}h1>span{font-size:19px;margin-bottom:4px}.hero-english{font-size:25px;line-height:1.15;margin-top:13px}.hero-divider{width:195px;margin:18px auto 15px}.hero-description{max-width:340px;font-size:12px;line-height:1.95}.hero-actions{flex-direction:row;gap:24px;margin-top:22px}.hero .button{font-size:11px;padding:13px 19px}.hero-secondary{font-size:11px}.hero-address{font-size:9px;margin-top:21px}.hero-visual{padding:9px;border-radius:180px 180px 3px 3px}.hero-image{height:435px;border-radius:170px 170px 0 0;object-position:center 52%}.hero-visual figcaption{flex-direction:row;gap:8px;font-size:8px;padding:11px 2px 2px}.hero-visual figcaption span:last-child{font-size:7px}h2{font-size:36px}.section-hindi{font-size:12px;margin-bottom:8px}.about{padding-block:48px;gap:19px}.about-copy>p{font-size:13px;line-height:1.95}.facilities-section>.section{padding-block:45px}.section-heading{gap:13px;margin-bottom:27px}.section-heading>p{font-size:11px}.facility-grid{gap:25px}.facility-grid article{display:grid;grid-template-columns:35px 1fr;column-gap:15px;padding-top:21px}.facility-symbol{width:27px;height:27px;grid-row:span 3;margin:2px 0 0}.facility-grid h3{font-size:26px}.facility-grid p{font-size:12px;margin:11px 0 15px;line-height:1.95}.facility-detail{grid-column:2;font-size:9px}.planning-section{margin-block:42px;padding:27px 21px;gap:25px}.planning-intro h2{font-size:32px}.planning-intro>.section-hindi{font-size:12px;margin:0 0 8px}.planning-intro>p:not(.section-hindi){font-size:12px;margin-top:16px}.planning-content{min-height:0}.visit-tabs{gap:12px}.visit-tabs button{font-size:10px}.visit-steps li{padding-left:28px}.visit-steps h3{font-size:11px}.visit-steps p{font-size:11px}.planning-note{font-size:9px}.gallery-grid{gap:25px}.gallery-item img{border-width:5px}.gallery-item:nth-child(2){margin-top:0}.gallery-item>span{font-size:10px;padding-top:12px}.photo-credit{font-size:8px}#gallery{padding-bottom:44px}.visit-section .section{padding-block:43px}.visit-grid{gap:27px}.visit-location h3{font-size:27px}.visit-location p{font-size:12px}.visit-details{border-color:#ddcaae}.visit-details p{font-size:12px}.faq-section{padding-block:46px;gap:23px}.faq-section h2{font-size:33px}.faq-list summary{font-size:11px}footer.wrap{padding-inline:22px}.footer-top{padding-block:26px}.footer-top .brand strong{font-size:18px}.footer-top .brand small{font-size:7px}.footer-bottom{padding-bottom:24px;font-size:8px}.footer-contact{font-size:9px}.back-top{font-size:8px}}
 @media(max-width:360px){.site-header{padding-inline:15px}.site-header .brand strong{font-size:13px}.site-header .brand small{font-size:6px}.site-header .brand-mark{width:32px;height:41px}.menu-toggle{padding:9px}.hero-actions{gap:19px}.hero .button{padding-inline:16px;font-size:10px}.hero-secondary{font-size:10px}.hero-image{height:395px}.hero-visual figcaption{font-size:7px}.hero-visual figcaption span:last-child{font-size:6px}.facility-grid{gap:22px}.facility-grid article{column-gap:12px;grid-template-columns:28px 1fr}.facility-grid h3{font-size:24px}.planning-section{padding-inline:17px}.visit-tabs button{font-size:9px}.footer-top .brand strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.whatsapp-button {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 19;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 17px;
+  border: 1px solid #146140;
+  border-radius: 24px;
+  background: #146140;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px #23432b33;
+  transition: background .2s ease;
+}
+.whatsapp-button:hover{background:#0e4c31}
+.whatsapp-button .icon{width:21px;height:21px;stroke-width:1.7}
+.modal-open .whatsapp-button{visibility:hidden}
+footer.wrap{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+#status{bottom:calc(78px + env(safe-area-inset-bottom))}

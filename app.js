@@ -76,6 +76,28 @@ const sectionObserver = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
 document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section));
+
+const whatsappClickKey = 'bhaktivihar-whatsapp-clicks';
+const officeNumber = document.querySelector('.footer-number').textContent.trim();
+let whatsappClicks = 0;
+
+document.querySelector('.whatsapp-button').addEventListener('click', () => {
+  let clickCount = whatsappClicks + 1;
+  try {
+    const storedCount = Number(localStorage.getItem(whatsappClickKey));
+    clickCount = Math.max(whatsappClicks, storedCount || 0) + 1;
+    localStorage.setItem(whatsappClickKey, String(clickCount));
+  } catch {
+    // Keep counting on this page if the browser blocks storage.
+  }
+  whatsappClicks = clickCount;
+
+  const initialClicks = 12;
+  if (clickCount <= initialClicks || (clickCount - initialClicks) % 5 === 0) {
+    window.open(`https://wa.me/91${officeNumber}`, '_blank', 'noopener,noreferrer');
+  }
+});
+
 document.querySelector('#save-visit').addEventListener('click', () => {
   const details = 'SHRI 108 PARSHWANATH BHAKTIVIHAR JAIN SHWETAMBAR TIRTH\n\nAddress: Bhaktinagar, Highway Road, Shankheshwar, Patan, Gujarat 384246, India\n\nBefore travelling: Confirm current darshan times, room availability and meal arrangements with the office. A saved visit note is not a booking.\n\nDirections: https://www.google.com/maps/search/?api=1&query=108+Parshwanath+Bhaktivihar+Jain+Shwetambar+Tirth+Shankheshwar\n\nJai Jinendra.';
   const url = URL.createObjectURL(new Blob([details], { type: 'text/plain;charset=utf-8' }));

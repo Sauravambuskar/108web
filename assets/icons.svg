@@ -4,6 +4,7 @@
   <symbol id="meal" viewBox="0 0 32 32"><path d="M3 17h26a13 13 0 0 1-26 0Zm4 11h18M12 12c-4-4 4-5 0-9m8 9c-4-4 4-5 0-9"/></symbol>
   <symbol id="pin" viewBox="0 0 32 32"><path d="M26 13c0 8-10 16-10 16S6 21 6 13a10 10 0 1 1 20 0Z"/><circle cx="16" cy="13" r="3"/></symbol>
   <symbol id="phone" viewBox="0 0 32 32"><path d="m10 4-5 2c-3 9 12 24 21 21l2-5-7-4-3 3-7-7 3-3-4-7Z"/></symbol>
+  <symbol id="whatsapp" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.9 13.3L3 21l4.8-1.1A9 9 0 1 0 12 3Z"/><path d="m9.3 7.7-1 .4c-1.7 2.7 4.9 9.2 7.6 7.6l.4-1-2.4-1.5-1 1a8.3 8.3 0 0 1-3.1-3.1l1-1-1.5-2.4Z"/></symbol>
   <symbol id="arrow" viewBox="0 0 32 32"><path d="M7 25 25 7M9 7h16v16"/></symbol>
   <symbol id="sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="7"/><path d="M16 2v3m0 22v3M2 16h3m22 0h3M6 6l2 2m16 16 2 2M26 6l-2 2M8 24l-2 2"/></symbol>
 </svg>
