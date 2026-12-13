@@ -12,7 +12,28 @@ Source details and design choices are recorded in PLAN.MD. The contact number 90
 
 The photographs are public directory images credited on the page; confirm reuse rights with the owner before public publishing. Confirm current visitor information with the temple trust. No claim of official trust endorsement is made. The site has not been deployed.
 
-Upload index.html, design.css, app.js and the assets folder to any static web host. No build step or external runtime dependency is needed. server.js is for local preview only.
+For publishing, use the SEO build below and upload the contents of `dist/` to any static web host. The build uses Node.js built-ins; there are no packages to install. `server.js` is for local preview only.
+
+## SEO and production publishing
+
+The page includes a descriptive search title and description, Open Graph and Twitter sharing metadata, and `PlaceOfWorship` JSON-LD matching the visible temple information. The production build connects this to `WebSite` and `WebPage` schema. Opening hours, ratings, coordinates and official trust endorsement are not asserted. The footer-only contact presentation is preserved.
+
+All four fonts now use WOFF2 with their full original character sets and licenses; total font transfer size is reduced from 715,892 to 196,532 bytes. Only the Hindi heading font is preloaded. The hero image retains high fetch priority and explicit dimensions; gallery images remain lazy loaded.
+
+Build with the **actual public URL** (replace the example before publishing):
+
+```powershell
+npm run build -- --site-url https://your-domain.in
+npm run check
+npm test
+node server.js --dist
+```
+
+The build also accepts the `SITE_URL` environment variable. A URL is required: it never guesses the domain from a directory listing or publishes a placeholder canonical. `dist/index.html` contains an absolute canonical URL, absolute sharing-image URLs and linked schema IDs. `dist/robots.txt` declares `dist/sitemap.xml`, which lists the single real page. Page sections are anchors, not separate sitemap pages. No fabricated modification dates are emitted. Source `index.html` intentionally has no canonical until the production build runs.
+
+Upload only the contents of `dist/`, not the repository. For a subdirectory deployment, supply its full public URL and merge the generated Sitemap line into the host's root `/robots.txt` (crawlers only use the root robots file). Configure the hosting provider to redirect HTTP to HTTPS, alternate www/non-www hosts to the selected host, and `/index.html` to `/` with a permanent redirect. The local preview implements the last redirect; production redirect settings belong to the host.
+
+After deployment, check that the canonical page, sitemap, robots file and sharing image return HTTP 200, and that unknown page URLs return HTTP 404. Submit the sitemap in Google Search Console and inspect the homepage URL. Validate structured data with Schema.org Validator; `PlaceOfWorship` describes the entity but does not guarantee a Google rich result. Check PageSpeed Insights on the real public URL for field data when available. No live rankings, indexing, Core Web Vitals or rich-result eligibility have been measured in the local checks.
 
 Validation: Passed headless Edge checks for loaded images, gallery controls and Escape, FAQs, visit-note download, mobile navigation and horizontal overflow at 320, 390, 768 and 1440 pixels. No browser JavaScript errors. Desktop and mobile screenshots reviewed.
 

@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { buildSite, normalizeSiteUrl } from '../scripts/build.mjs';
+
+test('production URL rejects local or ambiguous targets', () => {
+  for (const value of [undefined, '', 'http://example.com', 'https://localhost',
+    'https://127.0.0.1', 'https://preview.local', 'https://user:pass@example.com',
+    'https://example.com/?test=1', 'https://example.com/#home']) {
+    assert.throws(() => normalizeSiteUrl(value));
+  }
+  assert.equal(normalizeSiteUrl('https://example.com'), 'https://example.com/');
+  assert.equal(normalizeSiteUrl('https://example.com/tirth'), 'https://example.com/tirth/');
+});
+
+test('published HTML, crawler files and assets use one canonical URL', async () => {
+  const output = await mkdtemp(path.join(os.tmpdir(), 'bhaktivihar-seo-'));
+  try {
+    for (const canonical of ['https://example.com/', 'https://example.com/tirth/']) {
+      await buildSite(canonical, output);
+      const html = await readFile(path.join(output, 'index.html'), 'utf8');
+      const robots = await readFile(path.join(output, 'robots.txt'), 'utf8');
+      const sitemap = await readFile(path.join(output, 'sitemap.xml'), 'utf8');
+      assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+      assert.ok(html.includes(`rel="canonical" href="${canonical}"`));
+      assert.ok(html.includes(`property="og:url" content="${canonical}"`));
+      assert.ok(html.includes(`property="og:image" content="${canonical}assets/temple-exterior.jpg"`));
+      assert.ok(robots.includes(`Sitemap: ${canonical}sitemap.xml`));
+      assert.ok(!robots.includes('Disallow: /'));
+      assert.equal((sitemap.match(/<loc>/g) || []).length, 1);
+      assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
+      assert.equal((html.match(/<h1\b/g) || []).length, 1);
+      assert.ok(!html.includes('noindex'));
+      assert.ok(!html.includes('SEO_URLS'));
+      const schema = JSON.parse(html.match(/id="temple-schema">([\s\S]*?)<\/script>/)[1]);
+      const temple = schema['@graph'].find(node => node['@type'] === 'PlaceOfWorship');
+      assert.equal(temple['@id'], canonical + '#tirth');
+      assert.equal(temple.address.addressLocality, 'Shankheshwar');
+      assert.ok(!('openingHours' in temple));
+      assert.ok(!('aggregateRating' in temple));
+      for (const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
+        if (/^https?:/.test(match[1])) continue;
+        const file = match[1].split(/[?#]/)[0];
+        assert.ok((await stat(path.join(output, file))).isFile(), `Missing asset: ${file}`);
+      }
+      const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+      for (const match of html.matchAll(/href="#([^"]+)"/g)) {
+        assert.ok(ids.has(match[1]), `Broken section link: ${match[1]}`);
+      }
+      assert.deepEqual((await readdir(output)).sort(), ['app.js', 'assets', 'design.css', 'index.html', 'robots.txt', 'sitemap.xml']);
+    }
+  } finally {
+    assert.equal(path.dirname(path.resolve(output)), path.resolve(os.tmpdir()));
+    assert.ok(path.basename(output).startsWith('bhaktivihar-seo-'));
+    await rm(output, { recursive: true, force: true });
+  }
+});
