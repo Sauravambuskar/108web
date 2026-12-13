@@ -22,12 +22,17 @@ const escapeMarkup = value => value.replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[character]);
 
 export async function buildSite(siteUrl, outputDirectory = path.join(projectRoot, 'dist')) {
+  if (siteUrl === undefined) {
+    siteUrl = JSON.parse(await readFile(path.join(projectRoot, 'site.config.json'), 'utf8')).siteUrl;
+  }
   const canonical = normalizeSiteUrl(siteUrl);
   const assetUrl = name => new URL(`assets/${name}`, canonical).href;
   let html = await readFile(path.join(projectRoot, 'index.html'), 'utf8');
   const image = assetUrl('temple-exterior.jpg');
   const imageAlt = 'Entrance to the 108 Parshwanath Bhaktivihar Jain Tirth campus in Shankheshwar';
-  html = html.replace('<!-- SEO_URLS -->', [
+  const urlBlock = /<!-- SEO_URLS_START -->[\s\S]*?<!-- SEO_URLS_END -->/;
+  if (!urlBlock.test(html)) throw new Error('Missing production URL metadata block in index.html.');
+  html = html.replace(urlBlock, [
     `<link rel="canonical" href="${escapeMarkup(canonical)}">`,
     `<meta property="og:url" content="${escapeMarkup(canonical)}">`,
     `<meta property="og:image" content="${escapeMarkup(image)}">`,
@@ -61,9 +66,9 @@ export async function buildSite(siteUrl, outputDirectory = path.join(projectRoot
     ]
   };
   html = html.replace(schemaPattern, `<script type="application/ld+json" id="temple-schema">\n${JSON.stringify(schema, null, 2).replace(/</g, '\\u003c')}\n  </script>`);
-  html = html.replace(/  <!-- Production URLs[^\n]*\n/, '');
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${escapeMarkup(canonical)}</loc></url>\n</urlset>\n`;
-  const robots = (await readFile(path.join(projectRoot, 'robots.txt'), 'utf8')).trimEnd() +
+  const sitemapImages = temple.image.map(url => `    <image:image><image:loc>${escapeMarkup(url)}</image:loc></image:image>`).join('\n');
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n  <url>\n    <loc>${escapeMarkup(canonical)}</loc>\n${sitemapImages}\n  </url>\n</urlset>\n`;
+  const robots = (await readFile(path.join(projectRoot, 'robots.txt'), 'utf8')).replace(/^Sitemap:.*(?:\r?\n|$)/gmi, '').trimEnd() +
     `\n\nSitemap: ${new URL('sitemap.xml', canonical).href}\n`;
 
   await mkdir(outputDirectory, { recursive: true });
@@ -80,6 +85,7 @@ export async function buildSite(siteUrl, outputDirectory = path.join(projectRoot
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     const flagIndex = process.argv.indexOf('--site-url');
+    if (flagIndex !== -1 && !process.argv[flagIndex + 1]) throw new Error('--site-url requires a public HTTPS URL.');
     const canonical = await buildSite(flagIndex === -1 ? process.env.SITE_URL : process.argv[flagIndex + 1]);
     console.log(`Built dist/ for ${canonical}. Upload the contents of dist/ to your static host.`);
   } catch (error) {

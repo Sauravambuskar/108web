@@ -28,9 +28,13 @@ test('published HTML, crawler files and assets use one canonical URL', async () 
       assert.ok(html.includes(`property="og:url" content="${canonical}"`));
       assert.ok(html.includes(`property="og:image" content="${canonical}assets/temple-exterior.jpg"`));
       assert.ok(robots.includes(`Sitemap: ${canonical}sitemap.xml`));
+      assert.equal((robots.match(/^Sitemap:/gm) || []).length, 1);
       assert.ok(!robots.includes('Disallow: /'));
       assert.equal((sitemap.match(/<loc>/g) || []).length, 1);
       assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
+      assert.equal((sitemap.match(/<image:loc>/g) || []).length, 3);
+      assert.ok(sitemap.includes(`<image:loc>${canonical}assets/temple-courtyard.jpg</image:loc>`));
+      assert.ok(!html.includes('https://108web.vercel.app'));
       assert.equal((html.match(/<h1\b/g) || []).length, 1);
       assert.ok(!html.includes('noindex'));
       assert.ok(!html.includes('SEO_URLS'));
@@ -51,6 +55,29 @@ test('published HTML, crawler files and assets use one canonical URL', async () 
       }
       assert.deepEqual((await readdir(output)).sort(), ['app.js', 'assets', 'design.css', 'index.html', 'robots.txt', 'sitemap.xml']);
     }
+  } finally {
+    assert.equal(path.dirname(path.resolve(output)), path.resolve(os.tmpdir()));
+    assert.ok(path.basename(output).startsWith('bhaktivihar-seo-'));
+    await rm(output, { recursive: true, force: true });
+  }
+});
+
+test('default build publishes the configured domain and checked-in crawler files', async () => {
+  const output = await mkdtemp(path.join(os.tmpdir(), 'bhaktivihar-seo-'));
+  try {
+    const canonical = await buildSite(undefined, output);
+    const config = JSON.parse(await readFile(new URL('../site.config.json', import.meta.url), 'utf8'));
+    assert.equal(canonical, config.siteUrl);
+    for (const name of ['robots.txt', 'sitemap.xml']) {
+      const source = await readFile(new URL('../' + name, import.meta.url), 'utf8');
+      const built = await readFile(path.join(output, name), 'utf8');
+      assert.equal(built.replace(/\r\n/g, '\n').trim(), source.replace(/\r\n/g, '\n').trim());
+    }
+    const source = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+    assert.ok(source.includes(`rel="canonical" href="${canonical}"`));
+    const deployment = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+    assert.equal(deployment.buildCommand, 'npm run build');
+    assert.equal(deployment.outputDirectory, 'dist');
   } finally {
     assert.equal(path.dirname(path.resolve(output)), path.resolve(os.tmpdir()));
     assert.ok(path.basename(output).startsWith('bhaktivihar-seo-'));
