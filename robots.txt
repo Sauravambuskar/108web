@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://108web.vercel.app/sitemap.xml
+Sitemap: https://www.bhaktiviharjainshwetambartirth.in/sitemap.xml

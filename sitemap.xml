@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://108web.vercel.app/</loc>
-    <image:image><image:loc>https://108web.vercel.app/assets/temple-courtyard.jpg</image:loc></image:image>
-    <image:image><image:loc>https://108web.vercel.app/assets/temple-corridor.jpg</image:loc></image:image>
-    <image:image><image:loc>https://108web.vercel.app/assets/temple-exterior.jpg</image:loc></image:image>
+    <loc>https://www.bhaktiviharjainshwetambartirth.in/</loc>
+    <image:image><image:loc>https://www.bhaktiviharjainshwetambartirth.in/assets/temple-courtyard.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.bhaktiviharjainshwetambartirth.in/assets/temple-corridor.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.bhaktiviharjainshwetambartirth.in/assets/temple-exterior.jpg</image:loc></image:image>
   </url>
 </urlset>

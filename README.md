@@ -10,7 +10,7 @@ Run `npm start` and open http://localhost:3000. Or open `index.html` directly in
 
 Source details and design choices are recorded in PLAN.MD. The contact number 9079306293 was supplied by the user and replaces the earlier directory number. The number is displayed as plain text in the footer and used by the WhatsApp button. Browser telephone autodetection is disabled; text selection is disabled only on the number. The number is excluded from downloaded visit notes. Online sources disagree on opening hours; the page intentionally asks visitors to confirm them. No reservations or payments are processed.
 
-The photographs are public directory images credited on the page; confirm reuse rights with the owner. Confirm current visitor information with the temple trust. No claim of official trust endorsement is made. The public site linked from the GitHub repository is https://108web.vercel.app/.
+The photographs are public directory images credited on the page; confirm reuse rights with the owner. Confirm current visitor information with the temple trust. No claim of official trust endorsement is made. The primary public website is https://www.bhaktiviharjainshwetambartirth.in/. The former production alias is 108web.vercel.app.
 
 For publishing, use the SEO build below and upload the contents of `dist/` to any static web host. The build uses Node.js built-ins; there are no packages to install. `server.js` is for local preview only.
 
@@ -20,7 +20,7 @@ The page includes a descriptive search title and description, Open Graph and Twi
 
 All four fonts now use WOFF2 with their full original character sets and licenses; total font transfer size is reduced from 715,892 to 196,532 bytes. Only the Hindi heading font is preloaded. The hero image retains high fetch priority and explicit dimensions; gallery images remain lazy loaded.
 
-The production URL is recorded in `site.config.json`. Build for the current Vercel site:
+The production URL is recorded in `site.config.json`. Build for the primary custom domain hosted on Vercel:
 
 ```powershell
 npm run build
@@ -31,7 +31,7 @@ node server.js --dist
 
 The default build uses the public URL in `site.config.json`; `--site-url` or `SITE_URL` can override it. `dist/index.html` contains an absolute canonical URL, absolute sharing-image URLs and linked schema IDs. `dist/robots.txt` declares `dist/sitemap.xml`, which lists the single real page and its three temple photographs. Page sections are anchors, not separate sitemap pages. No fabricated modification dates are emitted. The root `sitemap.xml`, `robots.txt` and homepage URL metadata also contain the current public domain. Tests check that the root crawler files match the default build.
 
-`vercel.json` runs the build and publishes `dist/`, including both crawler files, with a permanent `/index.html` to `/` redirect. When moving to a custom domain, update `site.config.json`, the root homepage URL metadata and the two root crawler files together; then run the checks and build again. Redirect the former public host to the new primary domain in Vercel.
+`vercel.json` runs the build and publishes `dist/`, including both crawler files, with permanent redirects from `108web.vercel.app` to the custom domain (preserving paths), and from `/index.html` to `/`. When changing the primary domain, update `site.config.json`, the root homepage URL metadata, the two root crawler files, the Vercel old-host redirect destination and the domain regression assertion together; then run the checks and build again. The checked-in host redirect takes effect on deployment; the bare custom domain already redirects to the www domain. Ensure any Vercel SITE_URL environment override matches site.config.json.
 
 For another static host, upload only the contents of `dist/`, not the repository. For a subdirectory deployment, supply its full public URL and merge the generated Sitemap line into the host's root `/robots.txt` (crawlers only use the root robots file). Configure the hosting provider to redirect HTTP to HTTPS, alternate www/non-www hosts to the selected host, and `/index.html` to `/` with a permanent redirect.
 

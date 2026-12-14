@@ -67,17 +67,35 @@ test('default build publishes the configured domain and checked-in crawler files
   try {
     const canonical = await buildSite(undefined, output);
     const config = JSON.parse(await readFile(new URL('../site.config.json', import.meta.url), 'utf8'));
+    assert.equal(config.siteUrl, 'https://www.bhaktiviharjainshwetambartirth.in/');
     assert.equal(canonical, config.siteUrl);
+    const html = await readFile(path.join(output, 'index.html'), 'utf8');
+    const schema = JSON.parse(html.match(/id="temple-schema">([\s\S]*?)<\/script>/)[1]);
+    assert.ok(html.includes(`property="og:url" content="${canonical}"`));
+    assert.ok(html.includes(`name="twitter:image" content="${canonical}assets/temple-exterior.jpg"`));
+    for (const entity of schema['@graph']) {
+      assert.ok(entity['@id'].startsWith(canonical));
+      if (entity.url) assert.equal(entity.url, canonical);
+      for (const image of entity.image || []) assert.ok(image.startsWith(canonical));
+    }
     for (const name of ['robots.txt', 'sitemap.xml']) {
       const source = await readFile(new URL('../' + name, import.meta.url), 'utf8');
       const built = await readFile(path.join(output, name), 'utf8');
       assert.equal(built.replace(/\r\n/g, '\n').trim(), source.replace(/\r\n/g, '\n').trim());
+      assert.ok(!built.includes('108web.vercel.app'));
     }
     const source = await readFile(new URL('../index.html', import.meta.url), 'utf8');
     assert.ok(source.includes(`rel="canonical" href="${canonical}"`));
     const deployment = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
     assert.equal(deployment.buildCommand, 'npm run build');
     assert.equal(deployment.outputDirectory, 'dist');
+    const oldHostRedirect = deployment.redirects.find(rule =>
+      rule.has?.some(condition => condition.type === 'host' && condition.value === '108web.vercel.app'));
+    assert.ok(oldHostRedirect, 'The old production host must redirect to the custom domain');
+    assert.equal(oldHostRedirect.source, '/:path*');
+    assert.equal(oldHostRedirect.destination, canonical + ':path*');
+    assert.equal(oldHostRedirect.permanent, true);
+    assert.ok(!html.includes('108web.vercel.app'));
   } finally {
     assert.equal(path.dirname(path.resolve(output)), path.resolve(os.tmpdir()));
     assert.ok(path.basename(output).startsWith('bhaktivihar-seo-'));
