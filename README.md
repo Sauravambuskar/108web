@@ -8,7 +8,7 @@ Run `npm start` and open http://localhost:3000. Or open `index.html` directly in
 
 ## Content and publishing
 
-Source details and design choices are recorded in PLAN.MD. The contact number 9079306293 was supplied by the user and replaces the earlier directory number. The number is displayed as plain text in the footer and used by the WhatsApp button. Browser telephone autodetection is disabled; text selection is disabled only on the number. The number is excluded from downloaded visit notes. Online sources disagree on opening hours; the page intentionally asks visitors to confirm them. No reservations or payments are processed.
+Source details and design choices are recorded in PLAN.MD. The contact number 7849865324 was supplied by the user and replaces the earlier directory number. The number is displayed as plain text in the footer and used by the WhatsApp button. Browser telephone autodetection is disabled; text selection is disabled only on the number. The number is excluded from downloaded visit notes. Online sources disagree on opening hours; the page intentionally asks visitors to confirm them. No reservations or payments are processed.
 
 The photographs are public directory images credited on the page; confirm reuse rights with the owner. Confirm current visitor information with the temple trust. No claim of official trust endorsement is made. The primary public website is https://www.bhaktiviharjainshwetambartirth.in/. The former production alias is 108web.vercel.app.
 
