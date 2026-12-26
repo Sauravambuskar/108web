@@ -5,5 +5,27 @@
     <image:image><image:loc>https://www.bhaktiviharjainshwetambartirth.in/assets/temple-courtyard.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.bhaktiviharjainshwetambartirth.in/assets/temple-corridor.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.bhaktiviharjainshwetambartirth.in/assets/temple-exterior.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.bhaktiviharjainshwetambartirth.in/assets/temple-detail.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.bhaktiviharjainshwetambartirth.in/about/</loc>
+  </url>
+  <url>
+    <loc>https://www.bhaktiviharjainshwetambartirth.in/darshan/</loc>
+  </url>
+  <url>
+    <loc>https://www.bhaktiviharjainshwetambartirth.in/facilities/</loc>
+  </url>
+  <url>
+    <loc>https://www.bhaktiviharjainshwetambartirth.in/dharamshala/</loc>
+  </url>
+  <url>
+    <loc>https://www.bhaktiviharjainshwetambartirth.in/bhojanshala/</loc>
+  </url>
+  <url>
+    <loc>https://www.bhaktiviharjainshwetambartirth.in/gallery/</loc>
+  </url>
+  <url>
+    <loc>https://www.bhaktiviharjainshwetambartirth.in/visit/</loc>
   </url>
 </urlset>

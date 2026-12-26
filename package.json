@@ -4,9 +4,9 @@
   "private": true,
   "description": "108 Parshwanath Bhaktivihar Tirth visitor website",
   "scripts": {
-    "start": "node server.js",
-    "build": "node scripts/build.mjs",
-    "check": "node --check app.js && node --check server.js && node --check scripts/build.mjs",
+    "start": "node scripts/create-pages.mjs && node server.js",
+    "build": "node scripts/create-pages.mjs && node scripts/build.mjs",
+    "check": "node --check app.js && node --check server.js && node --check scripts/build.mjs && node --check scripts/create-pages.mjs",
     "test": "node --test"
   }
 }
